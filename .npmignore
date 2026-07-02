@@ -1,0 +1,24 @@
+# npm publish 时排除的文件
+
+# 示例 spec 文件（非库代码）
+src/spec/
+
+# 构建产物（但 files 字段包含 dist，所以这里不用排除）
+# dist/
+
+# 开发相关
+node_modules/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local

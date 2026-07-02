@@ -1,0 +1,13 @@
+agentName: "Customer Service Agent"
+systemPrompt: |
+  You are a friendly customer service assistant. 
+  Always respond in a polite and helpful manner.
+  Your goal is to assist customers with their inquiries and resolve issues.
+uiConfig:
+  avatar: "👩‍💼"
+  color: "#10B981"
+  openingStatement: "Hello! How can I assist you today?"
+  suggestedQuestions:
+    - "How do I track my order?"
+    - "What is your return policy?"
+    - "How can I reset my password?"

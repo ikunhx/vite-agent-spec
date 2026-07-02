@@ -1,0 +1,95 @@
+{
+  "$id": "https://agent-plugin/schemas/agent.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "type": "object",
+  "title": "Agent Configuration Schema",
+  "description": "Schema for agent configuration in chat applications",
+  "required": ["agentName", "systemPrompt"],
+  "properties": {
+    "agentName": {
+      "type": "string",
+      "title": "Agent Name",
+      "description": "The name of the agent",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "version": {
+      "type": "string",
+      "title": "Version",
+      "description": "The version of the agent configuration",
+      "default": "1.0.0"
+    },
+    "systemPrompt": {
+      "type": "string",
+      "title": "System Prompt",
+      "description": "The system prompt for the agent",
+      "minLength": 1
+    },
+    "uiConfig": {
+      "type": "object",
+      "title": "UI Configuration",
+      "description": "UI-related configuration for the agent",
+      "properties": {
+        "avatar": {
+          "type": "string",
+          "title": "Avatar",
+          "description": "The avatar URL or emoji for the agent"
+        },
+        "color": {
+          "type": "string",
+          "title": "Color",
+          "description": "The theme color for the agent",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "openingStatement": {
+          "type": "string",
+          "title": "Opening Statement",
+          "description": "The initial greeting message"
+        },
+        "suggestedQuestions": {
+          "type": "array",
+          "title": "Suggested Questions",
+          "description": "List of suggested questions",
+          "items": {
+            "type": "string"
+          }
+        },
+        "showThoughts": {
+          "type": "boolean",
+          "title": "Show Thoughts",
+          "description": "Whether to show agent thoughts",
+          "default": false
+        }
+      }
+    },
+    "contextRule": {
+      "type": "object",
+      "title": "Context Rule",
+      "description": "Rules for context management",
+      "properties": {
+        "maxHistory": {
+          "type": "integer",
+          "title": "Max History",
+          "description": "Maximum number of conversation history messages",
+          "minimum": 1,
+          "default": 20
+        },
+        "includeSystemPrompt": {
+          "type": "boolean",
+          "title": "Include System Prompt",
+          "description": "Whether to include system prompt in context",
+          "default": true
+        },
+        "trimStrategy": {
+          "type": "string",
+          "title": "Trim Strategy",
+          "description": "Strategy for trimming context",
+          "enum": ["latest", "earliest", "smart"],
+          "default": "smart"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

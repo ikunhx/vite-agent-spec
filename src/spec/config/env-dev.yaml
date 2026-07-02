@@ -1,0 +1,4 @@
+uiConfig:
+  showThoughts: true
+contextRule:
+  maxHistory: 10

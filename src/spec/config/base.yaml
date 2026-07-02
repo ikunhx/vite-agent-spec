@@ -1,0 +1,9 @@
+version: "1.0.0"
+uiConfig:
+  avatar: "🤖"
+  color: "#4F46E5"
+  showThoughts: false
+contextRule:
+  maxHistory: 20
+  includeSystemPrompt: true
+  trimStrategy: "smart"
